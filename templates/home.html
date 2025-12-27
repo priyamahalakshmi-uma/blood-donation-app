@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Blood Donation App</title>
+</head>
+<body>
+    <h1>Welcome to Blood Donation App</h1>
+    <p>Please choose an option:</p>
+    <ul>
+        <li><a href="{{ url_for('register')}}">Register as Donor</a></li>
+        <li><a href="{{ url_for('donor')}}">View Donors List</a></li>
+    </ul>
+    {% if message %}
+        <p style="color: green;font-weight: bold;">{{message}}</p>
+        {% endif %}
+</body>
+</html>

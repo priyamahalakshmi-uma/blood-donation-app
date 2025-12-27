@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Blood Donors List</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #007BFF;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        th, td {
+            border: 1px solid #444;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #007BFF;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        tr:hover {
+            background-color: #ddd;
+        }
+    </style>
+</head>
+<body>
+    <h2>Blood Donors List</h2>
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Blood Group</th>
+            <th>Contact</th>
+            <th>Location</th>
+            <th>Quantity (L)</th>
+            <th>Drunk</th>
+            <th>Illness</th>
+            <th>Menstruation</th>
+            <th>Pregnant</th>
+            <th>Eligible</th>
+        </tr>
+        {% for donor in donors %}
+        <tr>
+            <td>{{ donor.name }}</td>
+            <td>{{ donor.blood_group }}</td>
+            <td>{{ donor.contact }}</td>
+            <td>{{ donor.location }}</td>
+            <td>{{ donor.quantity }}</td>
+            <td>{{ donor.drunk }}</td>
+            <td>{{ donor.illness }}</td>
+            <td>{{ donor.menstruation }}</td>
+            <td>{{ donor.pregnant }}</td>
+            <td>{{ donor.eligible }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

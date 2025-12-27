@@ -1,0 +1,97 @@
+c<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Blood Donor Registration</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+        }
+        h2 {
+            color: #b30000;
+        }
+        form {
+            max-width: 500px;
+        }
+        label {
+            font-weight: bold;
+        }
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0 15px 0;
+            box-sizing: border-box;
+        }
+        .radio-group {
+            margin-bottom: 15px;
+        }
+        button {
+            background-color: #b30000;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #800000;
+        }
+    </style>
+</head>
+<body>
+    <h2>Blood Donor Registration</h2>
+    <form method="POST" action="/register">
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+
+        <label for="blood_group">Blood Group:</label>
+        <select id="blood_group" name="blood_group" required>
+            <option value="">Select</option>
+            <option value="A+">A+</option>
+            <option value="A-">A-</option>
+            <option value="B+">B+</option>
+            <option value="B-">B-</option>
+            <option value="O+">O+</option>
+            <option value="O-">O-</option>
+            <option value="AB+">AB+</option>
+            <option value="AB-">AB-</option>
+        </select>
+
+        <label for="contact">Contact:</label>
+        <input type="text" id="contact" name="contact" placeholder="Enter phone number" required>
+
+        <label for="location">Location:</label>
+        <input type="text" id="location" name="location" placeholder="Enter your city" required>
+
+        <label for="quantity">Quantity (in liters):</label>
+        <input type="number" step="0.1" id="quantity" name="quantity" placeholder="Enter quantity" required>
+
+        <div class="radio-group">
+            <label>Consumed alcohol in last 24 hours?</label><br>
+            <input type="radio" name="drunk" value="Yes" required> Yes
+            <input type="radio" name="drunk" value="No"> No
+        </div>
+
+        <div class="radio-group">
+            <label>Do you currently have illness (fever, cough, etc.)?</label><br>
+            <input type="radio" name="illness" value="Yes" required> Yes
+            <input type="radio" name="illness" value="No"> No
+        </div>
+
+        <div class="radio-group">
+            <label>Are you menstruating?</label><br>
+            <input type="radio" name="menstruation" value="Yes" required> Yes
+            <input type="radio" name="menstruation" value="No"> No
+        </div>
+
+        <div class="radio-group">
+            <label>Are you pregnant?</label><br>
+            <input type="radio" name="pregnant" value="Yes" required> Yes
+            <input type="radio" name="pregnant" value="No"> No
+        </div>
+
+        <button type="submit">Register</button>
+    </form>
+</body>
+</html>
